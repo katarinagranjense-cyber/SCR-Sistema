@@ -485,7 +485,13 @@ sb.auth.onAuthStateChange(async(event,session)=>{
   const user=session&&session.user;
   if(user){
     const{data:profile,error}=await sb.from('profiles').select('*').eq('id',user.id).single();
-    if(error||!profile){console.error(error);await sb.auth.signOut();return;}
+    if(error||!profile){
+      console.error('Perfil não encontrado:',error);
+      await sb.auth.signOut();
+      const errEl=document.getElementById('login-error');
+      if(errEl){errEl.textContent='Login OK, mas seu perfil não existe na tabela profiles. Rode o backfill de perfis no Supabase.';errEl.style.display='block';}
+      return;
+    }
     state.role=profile.role;state.user={uid:user.id,...profile};
     showApp();
   }else{showLogin();}
