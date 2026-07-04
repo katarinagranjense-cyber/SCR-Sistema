@@ -1,0 +1,6 @@
+.env
+.env.local
+.vercel
+.DS_Store
+node_modules
+supabase_schema.sql
