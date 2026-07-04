@@ -471,8 +471,8 @@ tfoot td{padding:10px 12px;border-top:1px solid var(--border);}
 
 <script>
 /* Preencha com os dados do seu projeto Supabase (Settings → API). A anon key é pública por design — a proteção real é via RLS no banco. */
-const SUPABASE_URL='https://SEU-PROJETO.supabase.co';
-const SUPABASE_ANON_KEY='SUA-ANON-KEY-AQUI';
+const SUPABASE_URL='https://xbfdymjebqxucvzzfdoy.supabase.co';
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhiZmR5bWplYnF4dWN2enpmZG95Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMxMzk3NDgsImV4cCI6MjA5ODcxNTc0OH0.POXQK-own2NKoVUoLwJlf78qMlMI-fiEC6N5lNyzjuk';
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
 const state={month:new Date().getMonth(),year:new Date().getFullYear(),page:'dashboard',user:null,role:null,events:[],expenses:[],payments:[],reserva:0};
